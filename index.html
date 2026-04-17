@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio | Développeur Web</title>
+    <style>
+        /* Styles simples pour une meilleure présentation - optionnel mais utile */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Navbar */
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        h2 {
+            font-size: 2rem;
+            border-left: 5px solid #f39c12;
+            padding-left: 1rem;
+        }
+        .about-content {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 2;
+        }
+        .about-media {
+            flex: 1;
+            background: #ecf0f1;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        video, audio {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+        audio {
+            margin-top: 1rem;
+        }
+        /* Work - tableau et liste */
+        .work-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .projects-table-container, .skills-list-container {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f39c12;
+            color: white;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        li {
+            margin: 0.5rem 0;
+        }
+        /* Resume section */
+        .resume-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        /* Contact - formulaire */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        button {
+            background-color: #f39c12;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #e67e22;
+        }
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #f39c12;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 0.5rem;
+            }
+            .about-content, .work-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar avec liens locaux -->
+<nav>
+    <div class="container">
+        <div class="logo">MonPortfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        <!-- Section Home (ancre) -->
+        <section id="home">
+            <h1>Bienvenue sur mon portfolio</h1>
+            <p>Je suis <strong>Chimére Touré</strong>, développeur web passionné par la création de sites modernes et interactifs. Découvrez mon parcours, mes projets et n'hésitez pas à me contacter !</p>
+            <p><em>“Transformer les idées en expériences numériques.”</em></p>
+        </section>
+
+        <!-- Section About avec vidéo / audio -->
+        <section id="about">
+            <h2>À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Je m'appelle Chimére Touré, j'ai 28 ans et je suis développeur full-stack depuis 2 ans. J'ai commencé par le HTML/CSS et JavaScript, puis j'ai appris React, Node.js et Python. J'aime particulièrement créer des interfaces intuitives et accessibles.</p>
+                    <p>En dehors du code, je suis passionné de musique électronique et de randonnée. Voici une petite vidéo de présentation et un extrait audio de mon dernier projet musical.</p>
+                    <!-- Liste dans about pour montrer des compétences clés -->
+                    <h3>Mes valeurs</h3>
+                    <ul>
+                        <li>Créativité et innovation</li>
+                        <li>Veille technologique continue</li>
+                        <li>Collaboration et partage</li>
+                    </ul>
+                </div>
+                <div class="about-media">
+                    <h3>Vidéo de présentation</h3>
+                    <video controls width="100%">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Votre navigateur ne supporte pas la vidéo.
+                    </video>
+                    <h3>Audio : Mon podcast dev</h3>
+                    <audio controls>
+                        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        Votre navigateur ne supporte pas l'audio.
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Work : tableau + liste (liens locaux, mais on peut aussi mettre des liens externes fictifs) -->
+        <section id="work">
+            <h2>Mes réalisations</h2>
+            <div class="work-grid">
+                <div class="projects-table-container">
+                    <h3>Projets récents</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Nom du projet</th><th>Technologies</th><th>Année</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Portfolio dynamique</td><td>HTML, CSS, JS</td><td>2024</td></tr>
+                            <tr><td>Application météo</td><td>React, API</td><td>2023</td></tr>
+                            <tr><td>Blog personnel</td><td>Node.js, Express, MongoDB</td><td>2023</td></tr>
+                            <tr><td>Site e-commerce</td><td>Vue.js, Firebase</td><td>2022</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="skills-list-container">
+                    <h3>Compétences principales</h3>
+                    <!-- Liste non ordonnée -->
+                    <ul>
+                        <li>HTML5 / CSS3 / JavaScript ES6</li>
+                        <li>React & Redux</li>
+                        <li>Node.js / Express</li>
+                        <li>Python / Flask</li>
+                        <li>Git & GitHub</li>
+                    </ul>
+                    <h3>Certifications</h3>
+                    <!-- Liste ordonnée -->
+                    <ol>
+                        <li>Certification Développeur Web - OpenClassrooms</li>
+                        <li>React - The Complete Guide (Udemy)</li>
+                        <li>Responsive Web Design (freeCodeCamp)</li>
+                    </ol>
+                    <!-- Liens locaux : redirection vers d'autres sections via ancre -->
+                    <p>📌 <a href="#contact">Me contacter pour un projet</a> | <a href="#resume">Voir mon CV détaillé</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Resume -->
+        <section id="resume">
+            <h2>Mon parcours</h2>
+            <div class="resume-content">
+                <h3>Expériences professionnelles</h3>
+                <ul>
+                    <li><strong>2022 - Aujourd'hui :</strong> Développeur Full-Stack chez WebAgence, DAKAR(Senegal). Conception d'applications web sur mesure.</li>
+                    <li><strong>2020 - 2022 :</strong> Intégrateur Web chez Studio Créatif, DAKAR(Senegal). Réalisation de maquettes en HTML/CSS/JS.</li>
+                    <li><strong>2019 - 2020 :</strong> Stagiaire développeur chez StartUp Innov. Maintenance de sites existants.</li>
+                </ul>
+                <h3>Formation</h3>
+                <ul>
+                    <li>Master en Informatique - Université DAKAR (2020)</li>
+                    <li>Licence MIASHS - Université DAKAR (2017)</li>
+                </ul>
+                <h3>Langues</h3>
+                <ul>
+                    <li>Français (natif)</li>
+                    <li>Anglais (C1 - intermédiaire)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section Contact avec formulaire HTML -->
+        <section id="contact">
+            <h2>Contactez-moi</h2>
+            <div class="contact-form">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Nom complet :</label>
+                        <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email :</label>
+                        <input type="email" id="email" name="email" placeholder="exemple@domaine.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Sujet :</label>
+                        <select id="subject" name="subject">
+                            <option value="projet">Demande de projet</option>
+                            <option value="stage">Offre de stage / emploi</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message :</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+                    </div>
+                    <button type="submit">Envoyer</button>
+                </form>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">📞 Téléphone : +221 77 704 14 94 | 📍 DAKAR, Sénégal</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Pied de page -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Chimére - Portfolio. Tous droits réservés.</p>
+        <p>Suivez-moi : 
+            <a href="#">LinkedIn</a> | 
+            <a href="#">GitHub</a> | 
+            <a href="#">Twitter</a>
+        </p>
+        <p>Réalisé avec <span style="color:#f39c12;">❤️</span> et HTML sémantique.</p>
+    </div>
+</footer>
+
+</body>
+</html>
